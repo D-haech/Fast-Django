@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ student.name }}'s Progress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <a href="/" class="btn btn-secondary mb-3">← Back</a>
+    <h3>{{ student.name }} ({{ student.class_name }})</h3>
+    <p>Admission No: {{ student.admission_number }}</p>
+
+    <h4 class="mt-4">Progress Records</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Term</th>
+                <th>Date Recorded</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.subject.name }}</td>
+                <td>{{ record.score }}</td>
+                <td>{{ record.term }}</td>
+                <td>{{ record.date_recorded|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No records available.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
